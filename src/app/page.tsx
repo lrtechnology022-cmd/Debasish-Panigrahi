@@ -12,6 +12,8 @@ import { ROLES, TEXT_DEFAULTS } from "@/lib/texts";
 
 export const dynamic = "force-dynamic";
 
+const WORK_ICONS = ["heart", "laptop", "food"];
+const WORK_KINDS = ["Social service", "Technology", "Food & hospitality"];
 const media = (k: string) => `/api/media/${k}`;
 const yearOf = (y: string) => +(y.match(/\d{4}/)?.[0] ?? 0);
 function ytThumb(u: string) {
@@ -154,15 +156,29 @@ export default async function Home() {
           <Wheel />
           <div className="w">
             <Head eb="Service & enterprise" h={t("hWork")} sub={t("sWork")} />
-            <div className="works">
+            <div className="bento">
               {work.map((w, i) => (
-                <div key={i} className={`wk rv d${i}`}>
-                  <span className="n">0{i + 1}</span>
-                  <span className="ico"><Icon n={["heart", "laptop", "food"][i]} /></span>
-                  <span className="t">{w.l}</span>
-                  <h3>{w.t}</h3>
-                  <p>{w.p}</p>
-                </div>
+                <article key={i} className={`wk${i === 0 ? " big" : ""} rv d${i}`}>
+                  <Icon n={WORK_ICONS[i]} className="wm" />
+                  <div className="wk-top">
+                    <span className="ico"><Icon n={WORK_ICONS[i]} /></span>
+                    <span className="n">0{i + 1}</span>
+                  </div>
+                  <div className="wk-body">
+                    <div className="tags">
+                      <span className="t">{w.l}</span>
+                      <span className="k">{WORK_KINDS[i]}</span>
+                    </div>
+                    <h3>{w.t}</h3>
+                    <p>{w.p}</p>
+                    {i === 0 && (
+                      <a className="btn dark" href="#join">
+                        Volunteer with the foundation
+                        <span className="ar"><Icon n="arrow" /></span>
+                      </a>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -276,9 +292,9 @@ export default async function Home() {
         </div>
         <div className="w ft-bot">
           <span>{t("fText")}</span>
+          <LrCredit inline />
           <span>Serving people · Empowering youth · Building communities</span>
         </div>
-        <LrCredit />
       </footer>
 
       <Floating info={{ about: s.about, work, roles: ROLES, phone: s.phone, email: s.email, wa: s.wa }} />
